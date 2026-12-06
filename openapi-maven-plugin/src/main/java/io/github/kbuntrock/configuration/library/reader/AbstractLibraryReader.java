@@ -12,6 +12,7 @@ import io.github.kbuntrock.reflection.annotation.MergedAnnotations;
 import io.github.kbuntrock.utils.OpenApiTypeResolver;
 import io.github.kbuntrock.utils.ParameterLocation;
 import io.github.kbuntrock.utils.UnwrappingType;
+import io.github.kbuntrock.yaml.model.Response;
 import io.github.kbuntrock.yaml.model.SecurityRequirement;
 import org.apache.commons.lang3.ClassUtils;
 import org.apache.commons.lang3.StringUtils;
@@ -345,8 +346,9 @@ public abstract class AbstractLibraryReader {
 		final OperationResponse operationResponse = new OperationResponse();
 		final String responseCode = responseAnnotation.getString("responseCode");
 
-		if("default".equals(responseCode)) {
-			operationResponse.setCode(200);
+		// "default" is also the value of an @ApiResponse declared without any responseCode.
+		if(Response.DEFAULT_CODE.equals(responseCode)) {
+			operationResponse.setDefaultResponse(true);
 		} else {
 			try {
 				operationResponse.setCode(Integer.parseInt(responseCode));
