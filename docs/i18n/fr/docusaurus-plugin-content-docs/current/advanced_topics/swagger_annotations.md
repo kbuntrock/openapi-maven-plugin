@@ -47,7 +47,7 @@ Les annotations et champs actuellement pris en charge sont :
 @Operation(summary = "Swagger summary",
         operationId = "my-operation-id",
         responses = {
-                @ApiResponse(description = "This is a successful operation"),
+                @ApiResponse(responseCode = "200", description = "This is a successful operation"),
                 @ApiResponse(responseCode = "404", description = "Not Found", content = @Content(schema = @Schema(implementation = ErrorEntity.class))),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content(schema = @Schema(implementation = ErrorEntity.class)))
         })
@@ -56,6 +56,14 @@ public ResponseEntity<String> myFunction() {
   return ResponseEntity.ok("returnValue");
 }
 ```
+
+:::info
+`responseCode = "default"` documente la réponse OpenAPI `default`, qui couvre tous les codes de statut non déclarés
+explicitement. C'est une clé à part entière, à côté de la réponse de succès. Comme `"default"` est aussi la valeur de
+`responseCode` lorsqu'il n'est pas renseigné, une `@ApiResponse` sans `responseCode` documente la réponse `default`, et
+non la `200` : renseignez `responseCode = "200"` pour décrire la réponse de succès.
+:::
+
 ---
 ```java
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, bearerFormat = "JWT", scheme = "bearer")

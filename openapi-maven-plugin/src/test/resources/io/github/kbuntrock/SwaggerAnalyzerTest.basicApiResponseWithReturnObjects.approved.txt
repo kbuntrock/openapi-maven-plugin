@@ -42,11 +42,13 @@ paths:
       summary: Swagger summary
       responses:
         "200":
-          description: Swagger Successful operation
+          description: successful operation
           content:
             '*/*':
               schema:
                 type: string
+        default:
+          description: Swagger Successful operation
         "500":
           description: Internal server error
           content:

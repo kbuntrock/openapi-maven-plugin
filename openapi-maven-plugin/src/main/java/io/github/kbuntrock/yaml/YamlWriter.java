@@ -559,14 +559,14 @@ public class YamlWriter {
 				for(final OperationResponse operationResponse : endpoint.getOperationAnnotationInfo().getResponses()) {
 					// Check if response code is already documented, if so, we merge the attributes
 					Response annotatedResponse = null;
-					Object additionalResponseObject = operation.getResponses().get(String.valueOf(operationResponse.getCode()));
+					Object additionalResponseObject = operation.getResponses().get(operationResponse.getKey());
 					if(additionalResponseObject != null && additionalResponseObject instanceof Response) {
 						annotatedResponse = (Response) additionalResponseObject;
 					} else {
 						annotatedResponse = new Response();
 					}
 
-					annotatedResponse.setCode(operationResponse.getCode(),
+					annotatedResponse.setCode(operationResponse,
 						apiConfiguration.getDefaultSuccessfulOperationDescription());
 					if(operationResponse.getDescription() != null) {
 						annotatedResponse.setDescription(operationResponse.getDescription());

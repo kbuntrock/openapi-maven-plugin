@@ -47,7 +47,7 @@ Supported annotations and fields currently are:
 @Operation(summary = "Swagger summary",
         operationId = "my-operation-id",
         responses = {
-                @ApiResponse(description = "This is a successful operation"),
+                @ApiResponse(responseCode = "200", description = "This is a successful operation"),
                 @ApiResponse(responseCode = "404", description = "Not Found", content = @Content(schema = @Schema(implementation = ErrorEntity.class))),
                 @ApiResponse(responseCode = "500", description = "Internal server error", content = @Content(schema = @Schema(implementation = ErrorEntity.class)))
         })
@@ -56,6 +56,14 @@ public ResponseEntity<String> myFunction() {
     return ResponseEntity.ok("returnValue");
 }
 ```
+
+:::info
+`responseCode = "default"` documents the OpenAPI `default` response, which covers every status code not declared
+explicitly. It is a key of its own, next to the success response. Since `"default"` is also the value of
+`responseCode` when it is not set, an `@ApiResponse` without `responseCode` documents the `default` response, not the
+`200` one: set `responseCode = "200"` to describe the success response.
+:::
+
 ---
 ```java
 @SecurityScheme(name = "bearerAuth", type = SecuritySchemeType.HTTP, bearerFormat = "JWT", scheme = "bearer")

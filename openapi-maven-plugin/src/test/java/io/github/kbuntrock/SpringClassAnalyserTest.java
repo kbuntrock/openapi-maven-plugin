@@ -51,6 +51,7 @@ import io.github.kbuntrock.resources.endpoint.spring.OptionalController;
 import io.github.kbuntrock.resources.endpoint.spring.ResponseEntityController;
 import io.github.kbuntrock.resources.endpoint.spring.ResponseEntityUnparametrizedController;
 import io.github.kbuntrock.resources.endpoint.standaloneapiresponse.StandaloneApiResponseController;
+import io.github.kbuntrock.resources.endpoint.defaultresponse.DefaultResponseController;
 import io.github.kbuntrock.resources.endpoint.standalonerequestbody.StandaloneRequestBodyController;
 import io.github.kbuntrock.resources.endpoint.time.TimeController;
 import io.github.kbuntrock.resources.endpoint.customresponsetype.CustomResponseTypeSpringController;
@@ -1110,6 +1111,16 @@ public class SpringClassAnalyserTest extends AbstractTest {
 	@Test
 	public void explicit_status_response_no_duplicate() throws MojoExecutionException, MojoFailureException, IOException {
 		final DocumentationMojo mojo = createBasicMojo(ExplicitStatusController.class.getCanonicalName());
+		final CommonApiConfiguration commonApiConfiguration = new CommonApiConfiguration();
+		mojo.setApiConfiguration(commonApiConfiguration);
+
+		checkGenerationResult(mojo.documentProject());
+	}
+
+	@Test
+	public void default_api_response_does_not_override_success_response()
+		throws MojoExecutionException, MojoFailureException, IOException {
+		final DocumentationMojo mojo = createBasicMojo(DefaultResponseController.class.getCanonicalName());
 		final CommonApiConfiguration commonApiConfiguration = new CommonApiConfiguration();
 		mojo.setApiConfiguration(commonApiConfiguration);
 
