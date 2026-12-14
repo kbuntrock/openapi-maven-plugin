@@ -153,15 +153,20 @@ public class TagLibrary {
 			}
 		}
 		// Reference objects are candidates for top-level schemas. Non-map references are then inspected for nested types.
-		if(dataObject.isReferenceObject()) {
-			DataObject schemaObject = schemaObjects.get(dataObject);
+		final boolean polymorphicReference = dataObject.isPolymorphicReferenceObject(context);
+		if(dataObject.isReferenceObject() || polymorphicReference) {
+			// Schema objects are deduplicated by class
+			final DataObject schemaCandidate = polymorphicReference
+				? new DataObject(dataObject.getJavaClass(), context, dataObject.getFlow())
+				: dataObject;
+			DataObject schemaObject = schemaObjects.get(schemaCandidate);
 			if(schemaObject == null
-				|| (schemaObject.getFlow() != Flow.INPUT_OUTPUT && dataObject.getFlow() != schemaObject.getFlow())) {
-				if(!dataObject.isMap()) {
-					inspectObject(dataObject, true);
+				|| (schemaObject.getFlow() != Flow.INPUT_OUTPUT && schemaCandidate.getFlow() != schemaObject.getFlow())) {
+				if(!schemaCandidate.isMap()) {
+					inspectObject(schemaCandidate, true);
 				}
 			}
-			explorePolymorphicHierarchy(dataObject);
+			explorePolymorphicHierarchy(schemaCandidate);
 		} else if(dataObject.isGenericallyTyped()) {
 			// For generic containers, traverse their type arguments in context (e.g., List<Foo<T>>).
 			if(dataObject.getGenericNameToTypeMap() != null) {
@@ -170,6 +175,10 @@ public class TagLibrary {
 						context, dataObject.getFlow());
 					exploreDataObject(genericObject);
 				}
+			}
+			// The item of a generic array is not part of the type arguments.
+			if(dataObject.getArrayItemDataObject() != null) {
+				exploreDataObject(dataObject.getArrayItemDataObject());
 			}
 			inspectObject(dataObject, false);
 		} else if(dataObject.isJavaArray()) {

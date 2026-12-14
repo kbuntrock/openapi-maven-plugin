@@ -202,6 +202,14 @@ public class SpringClassAnalyserTest extends AbstractTest {
 	}
 
 	@Test
+	public void genericity_typed_array() throws MojoFailureException, IOException, MojoExecutionException {
+
+		final DocumentationMojo mojo = createBasicMojo(GenericityTestThirteen.class.getCanonicalName());
+
+		checkGenerationResult(mojo.documentProject());
+	}
+
+	@Test
 	public void genericity_in_super_constructor() throws MojoFailureException, IOException, MojoExecutionException {
 
 		final DocumentationMojo mojo = createBasicMojo(GenericityTestEleven.class.getCanonicalName());

@@ -1,0 +1,36 @@
+---
+openapi: 3.0.3
+info:
+  title: My Project
+  version: 10.5.36
+servers:
+  - url: ""
+tags:
+  - name: GenericityTestThirteen
+paths:
+  /api/genericity-test-thirteen:
+    get:
+      tags:
+        - GenericityTestThirteen
+      operationId: getItems
+      responses:
+        "200":
+          description: successful operation
+          content:
+            '*/*':
+              schema:
+                type: array
+                items:
+                  type: object
+                  properties:
+                    content:
+                      type: string
+                    nested:
+                      $ref: "#/components/schemas/NestedDto"
+components:
+  schemas:
+    NestedDto:
+      type: object
+      properties:
+        name:
+          type: string
