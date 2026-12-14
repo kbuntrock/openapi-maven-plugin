@@ -325,8 +325,8 @@ public class DataObject {
 	}
 
 	/**
-	 * A generically typed polymorphic root is documented in the schema section like any other reference object:
-	 * its type arguments are known at the reference site, and the hierarchy is described once.
+	 * A generically typed polymorphic root gets its own schema entry, built from the raw class: the type
+	 * arguments at the reference site are never rendered on the root schema.
 	 *
 	 * @param context
 	 *            the api context, which knows the configured polymorphism documentation

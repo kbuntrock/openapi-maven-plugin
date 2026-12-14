@@ -68,6 +68,8 @@ public final class ApiContext {
 
 	public void setApiConfiguration(ApiConfiguration apiConfiguration) {
 		this.apiConfiguration = apiConfiguration;
+		// The polymorphic hierarchies depend on the configuration, they must not survive a reconfiguration
+		this.polymorphicHierarchies.clear();
 		// Set the mapper in the API context so it can be configured in the future
 		// See :
 		// schemaObjectMapper.configure(MapperFeature.SORT_PROPERTIES_ALPHABETICALLY, true);
